@@ -1,5 +1,7 @@
 ---
 import {shop} from '../lib/shop.js';
+const icon=n=>`https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/${n}.svg`;
+const lucide=n=>`https://cdn.jsdelivr.net/npm/lucide-static@0.383.0/icons/${n}.svg`;
 const {title,description,image,schema}=Astro.props;
 const url=new URL(Astro.url.pathname,Astro.site).href;
 const og=image&&new URL(image,Astro.site).href;
@@ -12,10 +14,17 @@ const og=image&&new URL(image,Astro.site).href;
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,600;1,600&family=Figtree:wght@400;600&display=swap" rel="stylesheet"></head>
 <body data-wa={shop.whatsapp} data-shop={shop.name}>
 <p class="strip">Delivery to every state in Nigeria</p>
-<header><a class="logo" href="/">Apparels <i>by</i> Wura</a><button id="open">Cart <span id="count">0</span></button></header>
+<header><a class="logo" href="/"><img src="/logo.png" alt="" onerror="this.remove()">Apparels <i>by</i> Wura</a><button id="open">Cart <span id="count">0</span></button></header>
 <slot/>
-<footer><h2>{shop.name}</h2><p>{shop.address}</p><p>{shop.delivery}</p><p class="links"><a href={`https://wa.me/${shop.whatsapp}`}>Chat on WhatsApp</a><a href={`tel:+${shop.whatsapp}`}>Call us</a></p></footer>
-<a class="float" href={`https://wa.me/${shop.whatsapp}`}>Chat with Wura</a>
+<footer>
+<div><h2 class="logo"><img src="/logo.png" alt="" onerror="this.remove()">{shop.name}</h2><p>Stylish, affordable and trendy fashion for her: jeans, tops, gowns, bags, veils and accessories.</p>
+<a class="ico" href="https://www.instagram.com/apparelsbywura"><img src={icon('instagram')} alt="">@apparelsbywura</a></div>
+<div><h3>Collections</h3>{['Jeans','Tops','Gowns','Bags','Veils','Accessories'].map(c=><a href={`/?c=${c}#shop`}>{c}</a>)}</div>
+<div><h3>Store and contact</h3><p class="ico"><img src={lucide('map-pin')} alt="">{shop.address}</p><p>{shop.delivery}</p>
+<a class="ico" href={`tel:+${shop.whatsapp}`}><img src={lucide('phone')} alt="">Call us</a>
+<a class="ico wa" href={`https://wa.me/${shop.whatsapp}`}><img src={icon('whatsapp')} alt="">Message on WhatsApp</a></div>
+<small>© {new Date().getFullYear()} {shop.name}. All rights reserved.</small></footer>
+<a class="float" aria-label="Chat on WhatsApp" href={`https://wa.me/${shop.whatsapp}`}><img src={icon('whatsapp')} alt=""></a>
 <dialog id="cart"></dialog>
 <script>
 const $=s=>document.querySelector(s),box=$('#cart');
@@ -44,6 +53,8 @@ function filter(){
 }
 $('#search')?.addEventListener('input',filter);
 save();
+const c=new URLSearchParams(location.search).get('c');
+document.querySelector<HTMLElement>(`.tabs [data-cat="${CSS.escape(c||'All')}"]`)?.click();
 </script>
 </body></html>
 <style is:global>
@@ -78,4 +89,24 @@ footer{background:var(--ink);color:#fff;padding:40px 20px 96px;text-align:center
 .float{position:fixed;right:14px;bottom:14px;background:#0b6b3a;color:#fff;border-radius:99px;padding:12px 18px;font-weight:600;text-decoration:none}
 dialog{margin:auto auto 0;width:100%;max-width:480px;max-height:90vh;border:0;border-radius:24px 24px 0 0;padding:20px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#240a1f99}dialog>*{margin-bottom:14px}.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+:root{--plum:#c2105c;--ink:#1d1418;--rose:#fde3ec;--bg:#fff}
+.strip{font-size:12px;padding:4px}header{padding:8px 12px}
+.logo{display:flex;align-items:center;gap:8px;font-size:18px}.logo img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+button,.main,select{min-height:38px;padding:7px 14px;font-size:14px;border-radius:10px}
+.hero{background:var(--rose);color:var(--ink);text-align:center;padding:28px 16px;gap:22px}
+h1{font-size:clamp(28px,8vw,48px)}.hero p{margin:10px 0 16px}.hero .main{background:var(--plum);border-color:var(--plum);color:#fff}
+.arches>:last-child{margin-top:24px}.arches .ph{border:0;box-shadow:0 8px 24px #1d141826}
+section.block{padding:28px 12px 0}.block h2{font-size:23px;margin-bottom:12px}
+.tile{min-height:52px;border-radius:12px;font-size:15px}
+.tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.grid{gap:18px 10px}.card{background:#fff;border:1px solid var(--rose);border-radius:14px;overflow:hidden;padding-bottom:10px;gap:6px}
+.card h3{font:600 14px/1.35 Figtree,sans-serif;margin:8px 10px 2px}.card b{display:block;margin:0 10px;font-size:16px}.card>button,.card>.main{margin:0 10px}
+.ph{border-radius:12px;font-size:18px}.card .ph{border-radius:0}
+.float{font-size:13px;padding:9px 13px;right:10px;bottom:10px;box-shadow:0 4px 12px #0003}
+footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;text-align:left;padding:36px 20px 80px;font-size:14px}
+footer div{display:flex;flex-direction:column;align-items:flex-start;gap:10px}footer a{text-decoration:none}footer h2{font-size:20px}footer h3{font-size:17px}
+.ico{display:flex;align-items:center;gap:10px}.ico img{width:18px;height:18px;filter:brightness(0) invert(1)}
+.wa{background:#0b6b3a;border-radius:10px;padding:10px 14px;font-weight:600}
+footer small{grid-column:1/-1;border-top:1px solid #fff3;padding-top:14px;opacity:.7}
+.float{display:grid;place-items:center;width:52px;height:52px;padding:0}.float img{width:28px;height:28px;filter:brightness(0) invert(1)}
 </style>
