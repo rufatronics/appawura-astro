@@ -3,10 +3,17 @@ import Layout from '../layouts/Layout.astro';
 import Photo from '../components/Photo.astro';
 import {shop,products,naira} from '../lib/shop.js';
 const cats=['All',...new Set(products.map(p=>p.category))];
+const featured=[...products].sort((a,b)=>Number(!!b.photo)-Number(!!a.photo)).slice(0,2);
 const schema={'@context':'https://schema.org','@type':'ClothingStore',name:shop.name,url:Astro.site.href,telephone:'+'+shop.whatsapp,address:{'@type':'PostalAddress',streetAddress:shop.address,addressRegion:'Kaduna',addressCountry:'NG'}};
 ---
 <Layout title={`${shop.name} | Women's fashion in Kaduna, Nigeria`} description="Shop affordable jeans, tops, gowns, bags, veils and accessories from Kaduna. Order on WhatsApp. Nationwide delivery." schema={schema}>
-<section class="hero"><h1>{shop.headline}</h1><p>{shop.sub}</p><a class="main" href="#shop">See the collection</a></section>
-<main id="shop"><nav aria-label="Categories">{cats.map(c=><button data-cat={c} aria-pressed={String(c==='All')}>{c}</button>)}</nav>
-<div class="grid">{products.map((p,i)=><a href={`/products/${p.slug}/`} data-in={p.category}><Photo p={p} eager={i<2}/><h3>{p.name}</h3><b>{naira(p.price)}</b>{p.in_stock===false&&' Sold out'}</a>)}</div></main>
+<section class="hero"><div><h1>{shop.headline}</h1><p>{shop.sub}</p><a class="main" href="#shop">Shop the collection</a></div>
+<div class="arches">{featured.map(p=><a href={`/products/${p.slug}/`} aria-label={p.name}><Photo p={p} eager/></a>)}</div></section>
+<section class="block"><h2>Shop by category</h2><div class="tiles">{cats.slice(1).map(c=><button class="tile" data-cat={c}>{c}</button>)}</div></section>
+<section class="block" id="shop"><h2>The collection</h2><input id="search" type="search" placeholder="Search gowns, jeans, bags" aria-label="Search products">
+<div class="tabs">{cats.map(c=><button data-cat={c} aria-pressed={String(c==='All')}>{c}</button>)}</div>
+<div class="grid">{products.map(p=><div class="card" data-in={p.category} data-find={`${p.name} ${p.category}`.toLowerCase()}><a href={`/products/${p.slug}/`}><Photo p={p}/><h3>{p.name}</h3><b>{naira(p.price)}</b></a>
+{p.in_stock===false?<button disabled>Sold out</button>:p.sizes?.length?<a class="main" href={`/products/${p.slug}/`}>Choose size</a>:<button data-name={p.name} data-price={p.price}>Add to cart</button>}</div>)}</div>
+<p id="none" hidden>Nothing matches yet. Try another word or category.</p></section>
+<section class="block"><h2>How to order</h2><ol class="steps"><li>Add the pieces you love to your cart.</li><li>Send your cart to us on WhatsApp.</li><li>We confirm size, delivery fee and payment with you.</li></ol></section>
 </Layout>
