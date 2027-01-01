@@ -12,6 +12,7 @@
       "name": "High-Waist Stretchy Boyfriend Jeans",
       "price": 18000,
       "category": "Jeans",
+      "photo": "/src/images/IMG-20261119-WA0017.jpg",
       "description": "Stretch denim with a high waist.",
       "in_stock": true
     },
@@ -19,6 +20,7 @@
       "name": "Chic Chiffon Peplum Top",
       "price": 12500,
       "category": "Tops",
+      "photo": "/src/images/IMG-20261119-WA0003.jpg",
       "description": "Breezy chiffon top for work or casual wear.",
       "in_stock": true
     },
@@ -26,6 +28,7 @@
       "name": "Luxury Designer Leather Handbag",
       "price": 35000,
       "category": "Bags",
+      "photo": "/src/images/IMG-20261119-WA0011.jpg",
       "description": "Structured handbag with zip compartments.",
       "in_stock": true
     }
