@@ -7,16 +7,20 @@ const url=new URL(Astro.url.pathname,Astro.site).href;
 const og=image&&new URL(image,Astro.site).href;
 ---
 <!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content={description}><link rel="canonical" href={url}><link rel="icon" href="/favicon.svg">
+<title>{title}</title><meta name="description" content={description}><link rel="canonical" href={url}><link rel="icon" href="/logo.png">
 <meta property="og:type" content="website"><meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={url}>
 {og&&<meta property="og:image" content={og}>}<meta name="twitter:card" content={og?'summary_large_image':'summary'}>
 {schema&&<script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g,'\\u003c')}/>}
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,600;1,600&family=Figtree:wght@400;600&display=swap" rel="stylesheet"></head>
 <body data-wa={shop.whatsapp} data-shop={shop.name}>
 <p class="strip">Delivery to every state in Nigeria</p>
-<header><a class="logo" href="/"><img src="/logo.png" alt="" onerror="this.remove()">Apparels <i>by</i> Wura</a><button id="open">Cart <span id="count">0</span></button></header>
+<header>
+<div class="bar"><a class="brand" href="/"><img src="/logo.png" alt="" width="52" height="52"><span><strong>{shop.name}</strong><small>Curated for your everyday</small></span></a>
+<button id="open">Cart <span id="count">0</span></button></div>
+<div class="menu"><a href="/#shop">Shop all</a>{['Gowns','Jeans','Tops','Bags','Veils','Accessories'].map(c=><a href={`/?c=${c}#shop`}>{c}</a>)}<a href="#contact">Contact</a></div>
+</header>
 <slot/>
-<footer>
+<footer id="contact">
 <div><h2 class="logo"><img src="/logo.png" alt="" onerror="this.remove()">{shop.name}</h2><p>Stylish, affordable and trendy fashion for her: jeans, tops, gowns, bags, veils and accessories.</p>
 <a class="ico" href="https://www.instagram.com/apparelsbywura"><img src={icon('instagram')} alt="">@apparelsbywura</a></div>
 <div><h3>Collections</h3>{['Jeans','Tops','Gowns','Bags','Veils','Accessories'].map(c=><a href={`/?c=${c}#shop`}>{c}</a>)}</div>
@@ -109,4 +113,11 @@ footer div{display:flex;flex-direction:column;align-items:flex-start;gap:10px}fo
 .wa{background:#0b6b3a;border-radius:10px;padding:10px 14px;font-weight:600}
 footer small{grid-column:1/-1;border-top:1px solid #fff3;padding-top:14px;opacity:.7}
 .float{display:grid;place-items:center;width:52px;height:52px;padding:0}.float img{width:28px;height:28px;filter:brightness(0) invert(1)}
+header{display:block;padding:0;background:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}.brand img{border-radius:50%;flex:none}
+.brand span{display:flex;flex-direction:column}.brand strong{font:600 18px/1.2 'Bodoni Moda',serif}.brand small{font-size:12px;color:var(--plum)}
+#open{flex:none}
+.menu{display:flex;gap:20px;overflow-x:auto;padding:0 12px 9px;white-space:nowrap;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}.menu a{text-decoration:none;font-weight:600;font-size:14px}
+section.block{scroll-margin-top:110px}
 </style>
