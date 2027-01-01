@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Photo from '../components/Photo.astro';
+import {shop,products,naira} from '../lib/shop.js';
+const cats=['All',...new Set(products.map(p=>p.category))];
+const schema={'@context':'https://schema.org','@type':'ClothingStore',name:shop.name,url:Astro.site.href,telephone:'+'+shop.whatsapp,address:{'@type':'PostalAddress',streetAddress:shop.address,addressRegion:'Kaduna',addressCountry:'NG'}};
+---
+<Layout title={`${shop.name} | Women's fashion in Kaduna, Nigeria`} description="Shop affordable jeans, tops, gowns, bags, veils and accessories from Kaduna. Order on WhatsApp. Nationwide delivery." schema={schema}>
+<section class="hero"><h1>{shop.headline}</h1><p>{shop.sub}</p><a class="main" href="#shop">See the collection</a></section>
+<main id="shop"><nav aria-label="Categories">{cats.map(c=><button data-cat={c} aria-pressed={String(c==='All')}>{c}</button>)}</nav>
+<div class="grid">{products.map((p,i)=><a href={`/products/${p.slug}/`} data-in={p.category}><Photo p={p} eager={i<2}/><h3>{p.name}</h3><b>{naira(p.price)}</b>{p.in_stock===false&&' Sold out'}</a>)}</div></main>
+</Layout>

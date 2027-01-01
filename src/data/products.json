@@ -1,0 +1,40 @@
+{
+  "products": [
+    {
+      "name": "Wura Signature Elegance Maxi Gown",
+      "price": 28500,
+      "category": "Gowns",
+      "photo": "",
+      "sizes": [],
+      "description": "Flowy maxi gown for owambe, church or dinner.",
+      "in_stock": true
+    },
+    {
+      "name": "High-Waist Stretchy Boyfriend Jeans",
+      "price": 18000,
+      "category": "Jeans",
+      "photo": "",
+      "sizes": [],
+      "description": "Stretch denim with a high waist.",
+      "in_stock": true
+    },
+    {
+      "name": "Chic Chiffon Peplum Top",
+      "price": 12500,
+      "category": "Tops",
+      "photo": "",
+      "sizes": [],
+      "description": "Breezy chiffon top for work or casual wear.",
+      "in_stock": true
+    },
+    {
+      "name": "Luxury Designer Leather Handbag",
+      "price": 35000,
+      "category": "Bags",
+      "photo": "",
+      "sizes": [],
+      "description": "Structured handbag with zip compartments.",
+      "in_stock": true
+    }
+  ]
+}

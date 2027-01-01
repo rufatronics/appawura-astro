@@ -1,0 +1,6 @@
+---
+import {Image} from 'astro:assets';
+import {img} from '../lib/shop.js';
+const {p,eager=false}=Astro.props, src=img(p);
+---
+{src?<Image class="ph" src={src} alt={p.name} width={600} height={800} fit="cover" loading={eager?'eager':'lazy'}/>:<div class="ph">Photo coming soon</div>}

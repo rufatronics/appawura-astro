@@ -1,0 +1,14 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Photo from '../../components/Photo.astro';
+import {shop,products,img,naira} from '../../lib/shop.js';
+export const getStaticPaths=()=>products.map(p=>({params:{slug:p.slug},props:{p}}));
+const {p}=Astro.props, image=img(p)?.src;
+const description=p.description||`${p.name} from ${shop.name}, Kaduna.`;
+const schema={'@context':'https://schema.org','@type':'Product',name:p.name,description,...(image&&{image:new URL(image,Astro.site).href}),offers:{'@type':'Offer',price:p.price,priceCurrency:'NGN',availability:`https://schema.org/${p.in_stock===false?'OutOfStock':'InStock'}`}};
+---
+<Layout title={`${p.name} | ${shop.name}`} description={description} image={image} schema={schema}>
+<main class="product"><Photo p={p} eager/><div><a href="/#shop">Back to all items</a><h1>{p.name}</h1><h2>{naira(p.price)}</h2><p>{p.description}</p>
+{p.sizes?.length>0&&<select aria-label="Size">{p.sizes.map(s=><option>{s}</option>)}</select>}
+{p.in_stock===false?<p>Sold out</p>:<button class="main" data-name={p.name} data-price={p.price}>Add to cart</button>}</div></main>
+</Layout>
