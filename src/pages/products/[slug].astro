@@ -2,8 +2,12 @@
 import Layout from '../../layouts/Layout.astro';
 import Photo from '../../components/Photo.astro';
 import {shop,products,img,naira} from '../../lib/shop.js';
-export const getStaticPaths=()=>products.map(p=>({params:{slug:p.slug},props:{p}}));
-const {p}=Astro.props, image=img(p)?.src;
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+
+const { p } = Astro.props;
+const image = img(p)?.src;
 const description=p.description||`${p.name} from ${shop.name}, Kaduna.`;
 const schema={'@context':'https://schema.org','@type':'Product',name:p.name,description,...(image&&{image:new URL(image,Astro.site).href}),offers:{'@type':'Offer',price:p.price,priceCurrency:'NGN',availability:`https://schema.org/${p.in_stock===false?'OutOfStock':'InStock'}`}};
 ---
